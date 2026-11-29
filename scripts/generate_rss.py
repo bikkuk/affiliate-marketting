@@ -16,7 +16,7 @@ import io
 import os
 import re
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'https://hoppingproject.netlify.app'
@@ -31,6 +31,16 @@ DESC = ('A running log of local AI work on ordinary hardware: RTX 5070 Ti '
 MONTHS = {m: i + 1 for i, m in enumerate(
     ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'])}
+
+
+def berlin_offset(dt):
+    """German UTC offset for a local time: summer time runs from the last
+    Sunday in March (02:00) to the last Sunday in October (03:00)."""
+    def last_sunday(month, hour):
+        d = datetime(dt.year, month, 31, hour)
+        return d - timedelta(days=(d.weekday() + 1) % 7)
+    summer = last_sunday(3, 2) <= dt < last_sunday(10, 3)
+    return '+0200' if summer else '+0100'
 
 
 def esc(t):
@@ -79,7 +89,7 @@ def build(posts):
             '    <pubDate>%s</pubDate>\n'
             '    <enclosure url="%s/og/%s.png" type="image/png" length="0"/>\n'
             '  </item>' % (esc(title), canon, canon, esc(desc),
-                           dt.strftime('%a, %d %b %Y %H:%M:%S +0200'),
+                           dt.strftime('%a, %d %b %Y %H:%M:%S ') + berlin_offset(dt),
                            BASE, slug))
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'

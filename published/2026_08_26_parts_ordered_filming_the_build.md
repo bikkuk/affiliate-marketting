@@ -25,3 +25,5 @@ There's an obvious trap in this and I'd rather name it now than discover it on c
 What won't be in the next entry: any number. No tokens per second, no wattage, no thermal figures, no verdict on whether two slow Xeons strangle a model that spills off the GPUs. I have opinions about all four. None of them are measurements, and this log doesn't print opinions as numbers. The meter goes on the wall socket before I make a single claim about what this thing costs to run.
 
 Next entry: what turned up in the boxes, and whether it POSTs.
+
+**Update, 29 November 2026:** 112 GB is what was bought, seven sticks of 16 GB. Six of them are fitted, so the running machine has 96 GB.

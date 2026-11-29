@@ -9,14 +9,14 @@
   <link>https://hoppingproject.netlify.app/</link>
   <description>A running log of local AI work on ordinary hardware: RTX 5070 Ti benchmarks, ComfyUI and Flux LoRA workflows, on-prem RAG deployments. Real configs and measured numbers, written as the work happens.</description>
   <language>en</language>
-  <lastBuildDate>Sun, 29 Nov 2026 08:08:28 +0000</lastBuildDate>
+  <lastBuildDate>Sun, 29 Nov 2026 08:11:50 +0000</lastBuildDate>
   <atom:link href="https://hoppingproject.netlify.app/rss.xml" rel="self" type="application/rss+xml"/>
   <item>
     <title>The numbers were right. The sentence under them was backwards.</title>
     <link>https://hoppingproject.netlify.app/log/nod-right-numbers-backwards-conclusion</link>
     <guid isPermaLink="true">https://hoppingproject.netlify.app/log/nod-right-numbers-backwards-conclusion</guid>
     <description>n8n's agent Nod on my own server got every final figure right, then wrote the conclusion backwards. Five runs, with the failures.</description>
-    <pubDate>Sun, 29 Nov 2026 10:00:00 +0200</pubDate>
+    <pubDate>Sun, 29 Nov 2026 10:00:00 +0100</pubDate>
     <enclosure url="https://hoppingproject.netlify.app/og/nod-right-numbers-backwards-conclusion.png" type="image/png" length="0"/>
   </item>
   <item>

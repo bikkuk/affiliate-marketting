@@ -29,3 +29,5 @@ There's one honest caveat sitting in my own build notes. The plan names a specif
 There's also a cost I keep not writing down, which is the 3090. It isn't spare. It's in my desktop right now, doing real work. Moving it into the server means my main machine gets weaker so that a machine in the other room gets strong enough to be worth building. That trade is the actual bet here, and it's not one I can settle with a spec sheet.
 
 Part 2: the money leaves the account, and I decide to put a camera on the assembly.
+
+**Update, 29 November 2026:** 112 GB is what was bought, seven sticks of 16 GB. Six of them are fitted, so the running machine has 96 GB.
