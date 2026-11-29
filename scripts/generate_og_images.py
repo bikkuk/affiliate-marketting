@@ -45,6 +45,11 @@ CARDS = {
         'then publish the exact configs.',
         'bench.log \u00b7 RTX 5070 Ti \u00b7 ComfyUI \u00b7 on-prem RAG',
     ),
+    'nod-right-numbers-backwards-conclusion': (
+        'tested \u00b7 ai server \u00b7 5 runs',
+        'The numbers were right. The sentence under them was backwards.',
+        '29 Nov 2026 \u00b7 Nod 0.10.3 \u00b7 Qwen3.8-27B Q5 \u00b7 2x RTX 3060 12 GB',
+    ),
     '40gb-ai-server-from-2014-parts': (
         'planned \u00b7 infrastructure \u00b7 part 1 of 2',
         "I'm building a 40 GB AI server out of 2014 server parts, and the "

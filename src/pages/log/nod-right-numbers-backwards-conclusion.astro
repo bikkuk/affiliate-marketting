@@ -1,0 +1,173 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The numbers were right. The sentence under them was backwards. — Bench Log</title>
+<meta name="description" content="n8n's agent Nod on a local Qwen 3.8 27B: every final figure from the European Central Bank was right, and the German summary reversed all three directions. Five runs, timings and what I got wrong about the test.">
+<link rel="canonical" href="https://hoppingproject.netlify.app/log/nod-right-numbers-backwards-conclusion">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The numbers were right. The sentence under them was backwards.">
+<meta property="og:description" content="n8n's agent Nod on my own server got every final figure right, then wrote the conclusion backwards. Five runs, with the failures.">
+<meta property="og:url" content="https://hoppingproject.netlify.app/log/nod-right-numbers-backwards-conclusion">
+<meta property="og:image" content="https://hoppingproject.netlify.app/og/nod-right-numbers-backwards-conclusion.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The numbers were right. The sentence under them was backwards.">
+<meta property="og:site_name" content="bench.log">
+<meta name="twitter:image" content="https://hoppingproject.netlify.app/og/nod-right-numbers-backwards-conclusion.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="bench.log" href="https://hoppingproject.netlify.app/rss.xml">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+  :root {
+    --bg: #15130F;
+    --bg-raised: #1C1913;
+    --ink: #EDE6D8;
+    --ink-dim: #A39C8C;
+    --muted: #7C8577;
+    --accent: #E8A33D;
+    --line: #2B2820;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+  }
+  a { color: inherit; }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 6vw;
+    border-bottom: 1px solid var(--line);
+  }
+  .wordmark {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: 0.01em;
+  }
+  .wordmark span { color: var(--accent); }
+  nav a {
+    text-decoration: none;
+    color: var(--ink-dim);
+    font-size: 0.9rem;
+    margin-left: 28px;
+  }
+  nav a:hover { color: var(--ink); }
+
+  main {
+    padding: 7vw 6vw 8vw;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 2px;
+    padding: 3px 9px;
+    transform: rotate(-1.2deg);
+    margin-bottom: 22px;
+  }
+  h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin-bottom: 14px;
+  }
+  .meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 36px;
+  }
+  article p {
+    color: var(--ink-dim);
+    margin-bottom: 20px;
+    font-size: 1.02rem;
+  }
+  article strong { color: var(--ink); font-weight: 600; }
+  article code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9em;
+    color: var(--ink);
+  }
+  .back {
+    display: inline-block;
+    margin-top: 40px;
+    font-size: 0.9rem;
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  footer {
+    padding: 26px 6vw 40px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-family: 'JetBrains Mono', monospace;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="/" class="wordmark">bench<span>.log</span></a>
+  <nav>
+    <a href="/">Log</a>
+  </nav>
+</header>
+
+<main>
+  <span class="stamp">tested · ai server · 5 runs</span>
+  <h1>The numbers were right. The sentence under them was backwards.</h1>
+  <div class="meta">29 Nov 2026 · Nod 0.10.3 · Qwen3.8-27B Q5 (community modified) · 2x RTX 3060 12 GB</div>
+
+  <article>
+    <p>I gave n8n's new agent, Nod, a job with an answer key. Use only European Central Bank pages. Find the latest euro rates for four currencies, compare them with the day before, convert 1,250 euros, find the ECB's deposit rate, and end with a German summary in three sentences.</p>
+
+    <p>It took 14 minutes on the model on my own server. Every final figure was right: the rates, the rounded percentages, the conversions, the interest rate and its dates. One of the four currencies was a trap. The ECB doesn't publish a rate for the Bangladeshi taka, and the answer said so instead of inventing one.</p>
+
+    <p>Then came the summary. It said the dollar and the pound had weakened and the rupee had gained.</p>
+
+    <p>The table above it says the opposite. The rates are dollars, pounds and rupees per euro. When the dollar's number goes down, a euro buys fewer dollars, so the dollar got stronger. <strong>All three directions were reversed, under a table of correct numbers, in an answer that opened with "All verified".</strong></p>
+
+    <p>The answer key was written before the run. It checked the numbers and their plus and minus signs, and those were right in the table. It said nothing about the wording of the summary. The mistake only showed up by reading the sentence and asking what it meant. (Two worked values were also off in the fourth decimal. The rounded results were right.)</p>
+
+    <p>Getting a test worth trusting took a few tries. The first question went to ChatGPT and then to the local model in the same conversation, so the local model could see the first answer. The second was ambiguous. The third ran without clearing the chat, and the fourth repeated it to an agent that can search its own history. All of those runs got their facts right, but only the second showed that a page had really been read, because that release was only hours old. A new topic, with the answers looked up first, showed the most.</p>
+
+    <p>Speed is the other half. The four page lookups took between 1 minute 40 and 10 and a half minutes, the bank job 14. In the first lookup about 15,000 tokens went in before anything happened. Two 3060s read that in 21 seconds and then wrote at about 15 tokens a second. For a lookup you could do yourself, that's slow. For a job that runs while you do something else it might be fine, if you check what it says.</p>
+
+    <p>I haven't tested forms, bookings, email, schedules, or another model on the bank job. This is one model on one machine, a community modified Qwen, so it says nothing about Nod on other models. I have no connection to n8n.</p>
+
+    <p>The prompts, the full answers including the wrong one, the answer key and the timings are in the <a href="https://github.com/Nipoon-Kalam/nod-local-llm-test">test log on GitHub</a>.</p>
+  </article>
+
+  <a class="back" href="/">← Back to the log</a>
+</main>
+
+<footer>
+  bench.log — a project of Klarverk, Zirndorf ·
+  <a href="/impressum">Impressum</a> ·
+  <a href="/datenschutz">Datenschutz</a>
+</footer>
+
+<!-- Cloudflare Web Analytics — cookieless, no personal data stored -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9d549f504d264920917edaa208fb0aab"}'></script>
+
+</body>
+</html>
